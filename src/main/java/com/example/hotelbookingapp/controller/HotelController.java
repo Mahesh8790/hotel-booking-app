@@ -46,6 +46,9 @@ public class HotelController {
      */
     @PostMapping("/hotel")
     public ResponseEntity<String>addHotel(@RequestBody Hotel hotel) {
+        if(hotel.getCity() == null || hotel.getCity().isBlank()) {
+            return ResponseEntity.badRequest().body("City is required");
+        }
         hotelService.add(hotel);
         return new ResponseEntity<>("Hotel added successfully", HttpStatus.CREATED);
     }
