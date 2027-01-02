@@ -6,7 +6,7 @@ describe the earlier in-memory configuration.
 
 ## Planned follow-up
 
-- Add pagination to the hotel list (`GET /api/hotels`) so clients can retrieve one page at a time.
+- [Hotel pagination](hotel-pagination.md) covers the paginated API, tests and database trade-offs.
 
 ## Spring Security's default login
 

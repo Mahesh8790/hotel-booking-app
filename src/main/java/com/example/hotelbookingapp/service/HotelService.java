@@ -1,6 +1,9 @@
 package com.example.hotelbookingapp.service;
 
 import com.example.hotelbookingapp.entity.Hotel;
+import com.example.hotelbookingapp.dto.HotelPage;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import com.example.hotelbookingapp.repository.HotelRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -26,6 +29,11 @@ public class HotelService {
     }
     public List<Hotel> getHotels() {
         return hotelRepository.findAll();
+    }
+
+    public HotelPage getHotelPage(int page, int size) {
+        var request = PageRequest.of(page, size, Sort.by("id").ascending());
+        return HotelPage.from(hotelRepository.findAll(request));
     }
 
     public void add(Hotel hotel) {
