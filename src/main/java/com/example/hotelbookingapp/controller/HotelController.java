@@ -1,6 +1,7 @@
 package com.example.hotelbookingapp.controller;
 
 import com.example.hotelbookingapp.entity.Hotel;
+import com.example.hotelbookingapp.dto.HotelPage;
 import com.example.hotelbookingapp.service.HotelService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -32,9 +33,21 @@ public class HotelController {
      *
      * @return 200 OK with the hotel list, or an empty array if there are no hotels
      */
-    @GetMapping("/hotels")
+    @GetMapping(value = "/hotels", params = {"!page", "!size"})
     public ResponseEntity<List<Hotel>>getHotels() {
         return new ResponseEntity<>(hotelService.getHotels(),HttpStatus.OK);
+    }
+
+    /** Supplying either paging parameter opts into the page response. */
+    @GetMapping("/hotels")
+    public ResponseEntity<HotelPage> getHotelPage(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        // JPA accepts an int offset. Multiply as long so overflow cannot bypass the check.
+        if (page < 0 || size < 1 || size > 100 || (long) page * size > Integer.MAX_VALUE) {
+            return ResponseEntity.badRequest().build();
+        }
+        return ResponseEntity.ok(hotelService.getHotelPage(page, size));
     }
 
     /**
