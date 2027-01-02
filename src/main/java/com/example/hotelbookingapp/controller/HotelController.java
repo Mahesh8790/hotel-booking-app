@@ -5,6 +5,7 @@ import com.example.hotelbookingapp.service.HotelService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -75,6 +76,7 @@ public class HotelController {
      *         or either required field is null
      */
     @PutMapping("/hotel/{id}")
+    @PreAuthorize("hasRole('ADMIN') or @hotelAccess.canManage(authentication.name, #id)")
     public ResponseEntity<Hotel> updateHotel(@PathVariable Long id, @RequestBody Hotel hotel) {
         // The body ID is optional. If supplied, compare its Long value with the URL ID.
         // build() sends the 400 status with an empty response body.
@@ -99,6 +101,7 @@ public class HotelController {
      * @return 204 after saving, 400 with a message for conflicting IDs, or 404 for a missing hotel
      */
     @PatchMapping("/hotel/{id}")
+    @PreAuthorize("hasRole('ADMIN') or @hotelAccess.canManage(authentication.name, #id)")
     public ResponseEntity<String>patchHotel(@PathVariable Long id, @RequestBody Hotel htl){
         if(htl!=null && htl.getId()!=null && !htl.getId().equals(id)) {
             // body(...) includes the explanation in this 400 response for the client to read.
@@ -119,6 +122,7 @@ public class HotelController {
      * @return 204 with an empty body after deletion, or 404 if the hotel does not exist
      */
     @DeleteMapping("/hotel/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Hotel>deleteHotel(@PathVariable Long id){
 
         if(hotelService.deleteHotel(id)){

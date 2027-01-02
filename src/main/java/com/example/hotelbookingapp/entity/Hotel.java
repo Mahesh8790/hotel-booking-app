@@ -10,13 +10,15 @@ import jakarta.persistence.Id;
  * Hibernate implements JPA in this app. For example, it reads the city column
  * of a hotel row into the {@code city} field when the repository loads a hotel.
  *
- * <p>Jackson is the Java library Spring MVC uses here to convert between JSON
+ * Jackson is the Java library Spring MVC uses here to convert between JSON
  * and Java objects. Reading JSON into an object is called deserialization.
- * For a PATCH body of {@code {"city":"Pune"}}, Jackson creates a Hotel and calls
+ * Since Hotel declares no constructors, Java supplies a public no-argument constructor.
+ * For a PATCH body of {@code {"city":"Pune"}}, Jackson calls {@code new Hotel()} and then
  * {@code setCity("Pune")}. The service then applies that change to the stored hotel.
  *
- * <p>Writing an object as JSON is called serialization. On GET, Jackson reads
- * {@code getCity()} to write the {@code "city":"Pune"} property in the response.
+ * On GET, Hibernate first loads the Hotel from MySQL. After the controller returns it,
+ * Jackson reads {@code getCity()} to write {@code "city":"Pune"} in the HTTP response.
+ * This conversion from a Java object to JSON is called serialization.
  */
 @Entity
 public class Hotel {

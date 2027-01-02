@@ -30,6 +30,14 @@
 		<java.version>21</java.version>
 	</properties>
 	<dependencies>
+		<!-- This starter brings in Spring Security's web filters and configuration support.
+		     The Spring Boot parent manages the version. Security filters run before controllers.
+		     Authentication identifies the caller. Authorization checks what that caller may do.
+		     Example rule we can configure: only an ADMIN may assign a user's role. -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-data-jpa</artifactId>
